@@ -8,6 +8,9 @@
   Two things do need it:
     1. Mobile nav toggle          — all pages
     2. Live Dashboards tabs       — interactive-center.html
+
+  The dashboard charts themselves are drawn by js/dashboards.js, which is
+  only loaded on interactive-center.html.
 */
 
 (function () {

@@ -76,6 +76,12 @@
          Tabs follow the ARIA tabs pattern; switching logic lives in
          js/main.js. Without JS all three panels stay visible, so the
          content is still reachable.
+
+         Charts are drawn by js/dashboards.js from the small JSON files in
+         data/. The page never calls CDC or IDPH directly: refresh the
+         files with `python3 scripts/fetch_data.py` (README > Live
+         Dashboards data). Titles, captions and source credits live here
+         in the HTML so they still show if the data can't load.
          ============================================================ -->
     <section class="section" id="live-dashboards">
       <div class="container">
@@ -84,9 +90,13 @@
 
         <div class="dashboard">
 
-          <p class="dashboard__label">Disease</p>
+          <p class="dashboard__label">Disease: West Nile virus</p>
+          <p class="dashboard__intro">
+            One virus, three views. Follow West Nile virus across Illinois
+            through people, animals, and the mosquitoes that carry it.
+          </p>
 
-          <div class="dashboard__tablist" role="tablist" aria-label="Disease data source">
+          <div class="dashboard__tablist" role="tablist" aria-label="West Nile virus data: people, animals, environment">
             <button class="dashboard__tab" type="button" role="tab"
                     id="tab-human" aria-controls="panel-human" aria-selected="true">
               Human Outbreak
@@ -101,22 +111,73 @@
             </button>
           </div>
 
-          <!-- TODO: each panel is a placeholder until the real data visual
-               lands in assets/images/ (README > Still open). -->
           <div class="dashboard__panel" role="tabpanel" id="panel-human" aria-labelledby="tab-human">
-            <div class="dashboard__figure media-placeholder media-placeholder--dark"
-                 role="img" aria-label="Placeholder for the human outbreak data map"></div>
+            <article class="viz viz--human" data-viz="human" data-src="data/wnv-human.json">
+              <h3 class="viz__title">People sick with West Nile virus in Illinois</h3>
+              <p class="viz__caption">
+                People catch West Nile virus from mosquito bites. Many never
+                feel sick, but some get very ill. This chart adds up, week by
+                week, how many people in Illinois were reported sick this year,
+                next to the same point last year.
+              </p>
+              <div class="viz__body" aria-live="polite">
+                <p class="viz__status">Loading the latest numbers…</p>
+              </div>
+              <p class="viz__source">
+                Source:
+                <a href="https://data.cdc.gov/Public-Health-Surveillance/NNDSS-Weekly-Data/x9gk-5huc">CDC, National Notifiable Diseases Surveillance System (NNDSS) Weekly Data</a>.
+                Public domain.
+                <span class="viz__updated" data-updated></span>
+              </p>
+            </article>
           </div>
 
           <div class="dashboard__panel" role="tabpanel" id="panel-animal" aria-labelledby="tab-animal">
-            <div class="dashboard__figure media-placeholder media-placeholder--dark"
-                 role="img" aria-label="Placeholder for the animal recorded cases data map"></div>
+            <article class="viz viz--animal" data-viz="animal" data-src="data/wnv-animal.json">
+              <h3 class="viz__title">Horses and birds with West Nile virus in Illinois</h3>
+              <p class="viz__caption">
+                Wild birds are where the virus lives and multiplies. Mosquitoes
+                pick it up by biting infected birds, then pass it to horses and
+                people. Each pair of bars shows how many horses and birds in
+                Illinois tested positive that year.
+              </p>
+              <div class="viz__body" aria-live="polite">
+                <p class="viz__status">Loading the latest numbers…</p>
+              </div>
+              <p class="viz__source">
+                Source:
+                <a href="https://idph.illinois.gov/wnvpublic/wnvsurveillance_data.aspx">Illinois Department of Public Health, West Nile Virus Surveillance</a>.
+                <span class="viz__updated" data-updated></span>
+              </p>
+            </article>
           </div>
 
           <div class="dashboard__panel" role="tabpanel" id="panel-environment" aria-labelledby="tab-environment">
-            <div class="dashboard__figure media-placeholder media-placeholder--dark"
-                 role="img" aria-label="Placeholder for the environmental records data map"></div>
+            <article class="viz viz--environment" data-viz="environment" data-src="data/wnv-environment.json">
+              <h3 class="viz__title">Mosquitoes carrying West Nile virus in Illinois</h3>
+              <p class="viz__caption">
+                Health workers set traps outdoors, catch mosquitoes, and test
+                them in small groups called batches. A positive batch means the
+                virus is out in the environment, so people and animals nearby
+                could be bitten. Each bar is one week of this year’s season.
+              </p>
+              <div class="viz__body" aria-live="polite">
+                <p class="viz__status">Loading the latest numbers…</p>
+              </div>
+              <p class="viz__source">
+                Source:
+                <a href="https://idph.illinois.gov/wnvpublic/wnvsurveillance_data.aspx">Illinois Department of Public Health, West Nile Virus Surveillance</a>.
+                <span class="viz__updated" data-updated></span>
+              </p>
+            </article>
           </div>
+
+          <noscript>
+            <p class="dashboard__noscript">
+              The charts need JavaScript. You can still see the data at each
+              source linked above.
+            </p>
+          </noscript>
 
           <!-- TODO: the wireframe puts an "Explore Interactive Center" button
                here, but this IS the Interactive Center — a self-link. Pointed at
@@ -218,5 +279,6 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/dashboards.js" defer></script>
 </body>
 </html>
