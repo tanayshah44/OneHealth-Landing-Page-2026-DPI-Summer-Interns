@@ -1,0 +1,185 @@
+{
+ "theme": "West Nile virus",
+ "measure": "Batches of trapped mosquitoes that tested positive for West Nile virus in Illinois",
+ "year": 2026,
+ "years": [
+  {
+   "year": 2018,
+   "batches": 3013
+  },
+  {
+   "year": 2019,
+   "batches": 1202
+  },
+  {
+   "year": 2020,
+   "batches": 2378
+  },
+  {
+   "year": 2021,
+   "batches": 2663
+  },
+  {
+   "year": 2022,
+   "batches": 2409
+  },
+  {
+   "year": 2023,
+   "batches": 3388
+  },
+  {
+   "year": 2024,
+   "batches": 3108
+  },
+  {
+   "year": 2025,
+   "batches": 3992
+  },
+  {
+   "year": 2026,
+   "batches": 3587
+  }
+ ],
+ "weekly": [
+  {
+   "week_start": "2026-04-19",
+   "batches": 1
+  },
+  {
+   "week_start": "2026-04-26",
+   "batches": 7
+  },
+  {
+   "week_start": "2026-05-03",
+   "batches": 0
+  },
+  {
+   "week_start": "2026-05-10",
+   "batches": 15
+  },
+  {
+   "week_start": "2026-05-17",
+   "batches": 9
+  },
+  {
+   "week_start": "2026-05-24",
+   "batches": 5
+  },
+  {
+   "week_start": "2026-05-31",
+   "batches": 12
+  },
+  {
+   "week_start": "2026-06-07",
+   "batches": 21
+  },
+  {
+   "week_start": "2026-06-14",
+   "batches": 22
+  },
+  {
+   "week_start": "2026-06-21",
+   "batches": 34
+  },
+  {
+   "week_start": "2026-06-28",
+   "batches": 53
+  },
+  {
+   "week_start": "2026-07-05",
+   "batches": 87
+  },
+  {
+   "week_start": "2026-07-12",
+   "batches": 273
+  },
+  {
+   "week_start": "2026-07-19",
+   "batches": 384
+  },
+  {
+   "week_start": "2026-07-26",
+   "batches": 494
+  },
+  {
+   "week_start": "2026-08-02",
+   "batches": 420
+  },
+  {
+   "week_start": "2026-08-09",
+   "batches": 417
+  },
+  {
+   "week_start": "2026-08-16",
+   "batches": 320
+  },
+  {
+   "week_start": "2026-08-23",
+   "batches": 155
+  },
+  {
+   "week_start": "2026-08-30",
+   "batches": 393
+  },
+  {
+   "week_start": "2026-09-06",
+   "batches": 189
+  },
+  {
+   "week_start": "2026-09-13",
+   "batches": 162
+  },
+  {
+   "week_start": "2026-09-20",
+   "batches": 82
+  },
+  {
+   "week_start": "2026-09-27",
+   "batches": 27
+  },
+  {
+   "week_start": "2026-10-04",
+   "batches": 4
+  },
+  {
+   "week_start": "2026-10-11",
+   "batches": 1
+  }
+ ],
+ "top_counties": [
+  {
+   "county": "Cook",
+   "batches": 2611
+  },
+  {
+   "county": "DuPage",
+   "batches": 253
+  },
+  {
+   "county": "Lake",
+   "batches": 208
+  },
+  {
+   "county": "Kane",
+   "batches": 94
+  },
+  {
+   "county": "McHenry",
+   "batches": 46
+  }
+ ],
+ "counties_with_positives": 54,
+ "source": {
+  "name": "West Nile Virus Surveillance",
+  "publisher": "Illinois Department of Public Health (IDPH)",
+  "url": "https://idph.illinois.gov/wnvpublic/wnvsurveillance_data.aspx?year=2026",
+  "home": "https://dph.illinois.gov/topics-services/diseases-and-conditions/west-nile-virus.html",
+  "license": "No license stated by IDPH; credit IDPH as the source",
+  "updates": "As results come in during mosquito season",
+  "updated": "2026-10-28"
+ },
+ "notes": [
+  "Weekly counts use the date each batch was collected, grouped into weeks starting Sunday."
+ ],
+ "fetched": "2026-12-01"
+}

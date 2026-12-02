@@ -1,0 +1,112 @@
+{
+ "theme": "West Nile virus",
+ "measure": "Horses and wild birds that tested positive for West Nile virus in Illinois",
+ "year": 2026,
+ "years": [
+  {
+   "year": 2018,
+   "horses": 11,
+   "birds": 34,
+   "other_mammals": 0
+  },
+  {
+   "year": 2019,
+   "horses": 2,
+   "birds": 4,
+   "other_mammals": 0
+  },
+  {
+   "year": 2020,
+   "horses": 1,
+   "birds": 10,
+   "other_mammals": 0
+  },
+  {
+   "year": 2021,
+   "horses": 5,
+   "birds": 27,
+   "other_mammals": 0
+  },
+  {
+   "year": 2022,
+   "horses": 5,
+   "birds": 21,
+   "other_mammals": 0
+  },
+  {
+   "year": 2023,
+   "horses": 10,
+   "birds": 45,
+   "other_mammals": 0
+  },
+  {
+   "year": 2024,
+   "horses": 13,
+   "birds": 55,
+   "other_mammals": 0
+  },
+  {
+   "year": 2025,
+   "horses": 26,
+   "birds": 0,
+   "other_mammals": 0
+  },
+  {
+   "year": 2026,
+   "horses": 24,
+   "birds": 0,
+   "other_mammals": 0
+  }
+ ],
+ "horse_counties": [
+  {
+   "county": "Moultrie",
+   "horses": 8
+  },
+  {
+   "county": "Douglas",
+   "horses": 6
+  },
+  {
+   "county": "Fayette",
+   "horses": 3
+  },
+  {
+   "county": "Madison",
+   "horses": 2
+  },
+  {
+   "county": "Coles",
+   "horses": 1
+  },
+  {
+   "county": "Kane",
+   "horses": 1
+  },
+  {
+   "county": "Livingston",
+   "horses": 1
+  },
+  {
+   "county": "Monroe",
+   "horses": 1
+  },
+  {
+   "county": "Will",
+   "horses": 1
+  }
+ ],
+ "source": {
+  "name": "West Nile Virus Surveillance",
+  "publisher": "Illinois Department of Public Health (IDPH)",
+  "url": "https://idph.illinois.gov/wnvpublic/wnvsurveillance_data.aspx?year=2026",
+  "home": "https://dph.illinois.gov/topics-services/diseases-and-conditions/west-nile-virus.html",
+  "license": "No license stated by IDPH; credit IDPH as the source",
+  "updates": "As results come in during mosquito season",
+  "updated": "2026-10-28"
+ },
+ "notes": [
+  "Years 2018-2026. The current year may still change as late results come in."
+ ],
+ "fetched": "2026-12-01"
+}

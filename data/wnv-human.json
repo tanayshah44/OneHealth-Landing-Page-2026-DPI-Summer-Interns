@@ -1,0 +1,420 @@
+{
+ "theme": "West Nile virus",
+ "measure": "Cumulative human West Nile virus disease cases reported so far this year (provisional)",
+ "year": 2026,
+ "latest_week": 46,
+ "latest_week_ending": "2026-11-21",
+ "illinois": {
+  "weeks": [
+   {
+    "week": 1,
+    "week_ending": "2026-01-10",
+    "ytd": 0,
+    "prev_ytd": 0,
+    "flags": [
+     "-",
+     "-"
+    ]
+   },
+   {
+    "week": 2,
+    "week_ending": "2026-01-17",
+    "ytd": 0,
+    "prev_ytd": 0,
+    "flags": [
+     "-",
+     "-"
+    ]
+   },
+   {
+    "week": 3,
+    "week_ending": "2026-01-24",
+    "ytd": 0,
+    "prev_ytd": 0,
+    "flags": [
+     "-",
+     "-"
+    ]
+   },
+   {
+    "week": 4,
+    "week_ending": "2026-01-31",
+    "ytd": 0,
+    "prev_ytd": 0,
+    "flags": [
+     "-",
+     "-"
+    ]
+   },
+   {
+    "week": 5,
+    "week_ending": "2026-02-07",
+    "ytd": 0,
+    "prev_ytd": 0,
+    "flags": [
+     "-",
+     "-"
+    ]
+   },
+   {
+    "week": 6,
+    "week_ending": "2026-02-14",
+    "ytd": 0,
+    "prev_ytd": 0,
+    "flags": [
+     "-",
+     "-"
+    ]
+   },
+   {
+    "week": 7,
+    "week_ending": "2026-02-21",
+    "ytd": 0,
+    "prev_ytd": 0,
+    "flags": [
+     "-",
+     "-"
+    ]
+   },
+   {
+    "week": 8,
+    "week_ending": "2026-02-28",
+    "ytd": 0,
+    "prev_ytd": 0,
+    "flags": [
+     "-",
+     "-"
+    ]
+   },
+   {
+    "week": 9,
+    "week_ending": "2026-03-07",
+    "ytd": 0,
+    "prev_ytd": 0,
+    "flags": [
+     "-",
+     "-"
+    ]
+   },
+   {
+    "week": 10,
+    "week_ending": "2026-03-14",
+    "ytd": 0,
+    "prev_ytd": 0,
+    "flags": [
+     "-",
+     "-"
+    ]
+   },
+   {
+    "week": 11,
+    "week_ending": "2026-03-21",
+    "ytd": 0,
+    "prev_ytd": 0,
+    "flags": [
+     "-",
+     "-"
+    ]
+   },
+   {
+    "week": 12,
+    "week_ending": "2026-03-28",
+    "ytd": 0,
+    "prev_ytd": 0,
+    "flags": [
+     "-",
+     "-"
+    ]
+   },
+   {
+    "week": 13,
+    "week_ending": "2026-04-04",
+    "ytd": 0,
+    "prev_ytd": 0,
+    "flags": [
+     "-",
+     "-"
+    ]
+   },
+   {
+    "week": 14,
+    "week_ending": "2026-04-11",
+    "ytd": 0,
+    "prev_ytd": 0,
+    "flags": [
+     "-",
+     "-"
+    ]
+   },
+   {
+    "week": 15,
+    "week_ending": "2026-04-18",
+    "ytd": 0,
+    "prev_ytd": 0,
+    "flags": [
+     "-",
+     "-"
+    ]
+   },
+   {
+    "week": 16,
+    "week_ending": "2026-04-25",
+    "ytd": 0,
+    "prev_ytd": 0,
+    "flags": [
+     "-",
+     "-"
+    ]
+   },
+   {
+    "week": 17,
+    "week_ending": "2026-05-02",
+    "ytd": 0,
+    "prev_ytd": 0,
+    "flags": [
+     "-",
+     "-"
+    ]
+   },
+   {
+    "week": 18,
+    "week_ending": "2026-05-09",
+    "ytd": 0,
+    "prev_ytd": 0,
+    "flags": [
+     "-",
+     "-"
+    ]
+   },
+   {
+    "week": 19,
+    "week_ending": "2026-05-16",
+    "ytd": 0,
+    "prev_ytd": 0,
+    "flags": [
+     "-",
+     "-"
+    ]
+   },
+   {
+    "week": 20,
+    "week_ending": "2026-05-23",
+    "ytd": 0,
+    "prev_ytd": 1,
+    "flags": [
+     "-"
+    ]
+   },
+   {
+    "week": 21,
+    "week_ending": "2026-05-30",
+    "ytd": 0,
+    "prev_ytd": 1,
+    "flags": [
+     "-"
+    ]
+   },
+   {
+    "week": 22,
+    "week_ending": "2026-06-06",
+    "ytd": 0,
+    "prev_ytd": 1,
+    "flags": [
+     "-"
+    ]
+   },
+   {
+    "week": 23,
+    "week_ending": "2026-06-13",
+    "ytd": 0,
+    "prev_ytd": 1,
+    "flags": [
+     "-"
+    ]
+   },
+   {
+    "week": 24,
+    "week_ending": "2026-06-20",
+    "ytd": 0,
+    "prev_ytd": 1,
+    "flags": [
+     "-"
+    ]
+   },
+   {
+    "week": 25,
+    "week_ending": "2026-06-27",
+    "ytd": 0,
+    "prev_ytd": 1,
+    "flags": [
+     "-"
+    ]
+   },
+   {
+    "week": 26,
+    "week_ending": "2026-07-04",
+    "ytd": 1,
+    "prev_ytd": 2
+   },
+   {
+    "week": 27,
+    "week_ending": "2026-07-11",
+    "ytd": 0,
+    "prev_ytd": 3,
+    "flags": [
+     "-"
+    ]
+   },
+   {
+    "week": 28,
+    "week_ending": "2026-07-18",
+    "ytd": 0,
+    "prev_ytd": 3,
+    "flags": [
+     "-"
+    ]
+   },
+   {
+    "week": 29,
+    "week_ending": "2026-07-25",
+    "ytd": 0,
+    "prev_ytd": 4,
+    "flags": [
+     "-"
+    ]
+   },
+   {
+    "week": 30,
+    "week_ending": "2026-08-01",
+    "ytd": 0,
+    "prev_ytd": 9,
+    "flags": [
+     "-"
+    ]
+   },
+   {
+    "week": 31,
+    "week_ending": "2026-08-08",
+    "ytd": 0,
+    "prev_ytd": 14,
+    "flags": [
+     "-"
+    ]
+   },
+   {
+    "week": 32,
+    "week_ending": "2026-08-15",
+    "ytd": 0,
+    "prev_ytd": 25,
+    "flags": [
+     "-"
+    ]
+   },
+   {
+    "week": 33,
+    "week_ending": "2026-08-22",
+    "ytd": 0,
+    "prev_ytd": 53,
+    "flags": [
+     "-"
+    ]
+   },
+   {
+    "week": 34,
+    "week_ending": "2026-08-29",
+    "ytd": 5,
+    "prev_ytd": 85
+   },
+   {
+    "week": 35,
+    "week_ending": "2026-09-05",
+    "ytd": 5,
+    "prev_ytd": 101
+   },
+   {
+    "week": 36,
+    "week_ending": "2026-09-12",
+    "ytd": 5,
+    "prev_ytd": 122
+   },
+   {
+    "week": 37,
+    "week_ending": "2026-09-19",
+    "ytd": 24,
+    "prev_ytd": 134
+   },
+   {
+    "week": 38,
+    "week_ending": "2026-09-26",
+    "ytd": 24,
+    "prev_ytd": 142
+   },
+   {
+    "week": 39,
+    "week_ending": "2026-10-03",
+    "ytd": 24,
+    "prev_ytd": 151
+   },
+   {
+    "week": 40,
+    "week_ending": "2026-10-10",
+    "ytd": 24,
+    "prev_ytd": 157
+   },
+   {
+    "week": 41,
+    "week_ending": "2026-10-17",
+    "ytd": 24,
+    "prev_ytd": 161
+   },
+   {
+    "week": 42,
+    "week_ending": "2026-10-24",
+    "ytd": 24,
+    "prev_ytd": 164
+   },
+   {
+    "week": 43,
+    "week_ending": "2026-10-31",
+    "ytd": 24,
+    "prev_ytd": 166
+   },
+   {
+    "week": 44,
+    "week_ending": "2026-11-07",
+    "ytd": 24,
+    "prev_ytd": 167
+   },
+   {
+    "week": 45,
+    "week_ending": "2026-11-14",
+    "ytd": 24,
+    "prev_ytd": 167
+   },
+   {
+    "week": 46,
+    "week_ending": "2026-11-21",
+    "ytd": 24,
+    "prev_ytd": 167
+   }
+  ]
+ },
+ "us": {
+  "ytd": 1872,
+  "prev_ytd": 2696,
+  "week": 46
+ },
+ "source": {
+  "name": "NNDSS Weekly Data",
+  "publisher": "Centers for Disease Control and Prevention (CDC)",
+  "url": "https://data.cdc.gov/Public-Health-Surveillance/NNDSS-Weekly-Data/x9gk-5huc",
+  "license": "Public domain (U.S. Government work)",
+  "updates": "Weekly",
+  "updated": "2026-11-25"
+ },
+ "notes": [
+  "Counts are provisional and can go up or down as states review cases.",
+  "Weeks CDC marks with '-' (no reported cases) are shown as 0."
+ ],
+ "fetched": "2026-12-01"
+}
