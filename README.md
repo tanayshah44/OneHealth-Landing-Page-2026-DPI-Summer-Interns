@@ -182,7 +182,11 @@ OneHealth-Landing-Page-2026-DPI-Summer-Interns/
 │   ├── tokens.css          # Design tokens as CSS custom properties (colors, type scale, spacing)
 │   └── styles.css          # Shared site styles
 ├── js/
-│   └── main.js             # Any interactivity (nav toggle, FAQ accordion, arcade game embeds, etc.)
+│   ├── main.js             # Any interactivity (nav toggle, FAQ accordion, arcade game embeds, etc.)
+│   └── dashboards.js       # Live Dashboards charts (interactive-center.html only) — draws SVG from data/
+├── data/                   # Small static JSON files behind the Live Dashboards (generated — don't hand-edit)
+├── scripts/
+│   └── fetch_data.py       # Downloads + trims the dashboard data into data/ (run by hand; not part of the site)
 ├── index.html              # Home page — see section breakdown below
 ├── curriculum.html         # Curriculum Modules page — see section breakdown below
 ├── interactive-center.html # Interactive Center page — see section breakdown below
@@ -223,7 +227,7 @@ OneHealth-Landing-Page-2026-DPI-Summer-Interns/
 ### Still open
 
 - **High School roadmap content** — not yet supplied by the program team; `index.html` and `curriculum.html` both carry a visual placeholder until it exists.
-- **Brand assets** — logo, section photography, dashboard map visual, and the three footer social icons are all placeholders pending real files in `assets/`.
+- **Brand assets** — logo, section photography, the dashboard teaser visual on `index.html`, and the three footer social icons are all placeholders pending real files in `assets/`. (The Live Dashboards on `interactive-center.html` now show real data — see [Live Dashboards data](#live-dashboards-data).)
 - **Breakpoint values** — see [Design → Breakpoints](#design); `styles.css` currently uses a provisional 900px.
 - **Formspree form ID** — `support.html`'s contact form posts to a placeholder endpoint (`https://formspree.io/f/YOUR_FORM_ID`); swap in the real form ID once the team creates one at [formspree.io](https://formspree.io).
 
@@ -235,7 +239,8 @@ OneHealth-Landing-Page-2026-DPI-Summer-Interns/
 | A new section on an existing page | A new `<section id="...">` inside the relevant `.html` file — not a new file |
 | Shared styling (colors, fonts, spacing) | `css/tokens.css` |
 | Styling for one page or section only | `css/styles.css`, scoped with a class name |
-| Any click/toggle/interactive behavior | `js/main.js` |
+| Any click/toggle/interactive behavior | `js/main.js` (Live Dashboards charts: `js/dashboards.js`) |
+| Dashboard data | Generated into `data/` by `scripts/fetch_data.py` — never typed in by hand |
 | A photo or illustration used on the page | `assets/images/` |
 | An icon | `assets/icons/` |
 | Figma exports or content drafts (not live on the site) | `docs/design/` or `docs/content/` |
@@ -300,6 +305,28 @@ The Curriculum Modules page shows a **roadmap and module descriptions only** —
 | `support.html` (Support) | Hero, Contact form | Emiliano | Draft |
 
 See [Project Structure](#project-structure) for the full section-by-section breakdown and the open questions about the duplicated Arcade section and the unresolved Team/Faculty/Project footer links.
+
+### Live Dashboards data
+
+The three Live Dashboards tabs on `interactive-center.html` follow **one disease, West Nile virus in Illinois**, through all three One Health lenses: people, animals, and the environment (mosquitoes caught in outdoor traps).
+
+The page **never calls an outside API**. That keeps it fast on school Chromebooks and means it can't break when a government site is slow. Instead, a small script downloads the data, trims it, and writes three tiny JSON files (about 11 KB in total) that the page loads from this repo:
+
+```bash
+python3 scripts/fetch_data.py
+```
+
+It uses only Python's standard library, so there's nothing to install. Then commit the updated `data/*.json` files. If a source changes format, the script stops with an error and leaves the old files untouched. It never writes partial or guessed numbers.
+
+| Tab | File | Source | Updates | License / credit |
+|---|---|---|---|---|
+| Human Outbreak | `data/wnv-human.json` | CDC, [NNDSS Weekly Data](https://data.cdc.gov/Public-Health-Surveillance/NNDSS-Weekly-Data/x9gk-5huc) (`x9gk-5huc`), "Arboviral diseases, West Nile virus disease", Illinois and U.S. residents | Weekly | Public domain (U.S. Government work); credit CDC |
+| Animal Recorded Cases | `data/wnv-animal.json` | Illinois Department of Public Health, [West Nile Virus Surveillance](https://idph.illinois.gov/wnvpublic/wnvsurveillance_data.aspx): positive horses and birds by county, 2018–present | As results come in during mosquito season | No license stated; credit IDPH as the source |
+| Environmental Records | `data/wnv-environment.json` | Same IDPH page (positive mosquito batches by county) plus its [RSS feed](https://idph.illinois.gov/wnvpublic/xml/WNVPositiveAnimalsByCounty.xml) (collection date of each positive batch, for the weekly chart) | As above | As above |
+
+**Data rules.** Every number shown comes straight from these sources. Nothing is estimated or filled in. The only translation is that CDC's `-` flag (defined by CDC as "No reported cases") is shown as 0. Other CDC flags (e.g. `U`, unavailable) break the line instead of being guessed. The weekly mosquito chart is only kept if the RSS feed adds up exactly to IDPH's official yearly total.
+
+**Refresh before demos.** The data is only as fresh as the last time someone ran the script. Each panel shows the source's own "last updated" date.
 
 ---
 
