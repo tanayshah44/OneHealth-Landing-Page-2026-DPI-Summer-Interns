@@ -19,6 +19,12 @@
   --color-animal-domain: #C98A2B;
   --color-environment-domain: #3E7C59;
 
+  /* Pillar color variants for data charts (proposed).
+     Charts sit on a white card. On white, human (4.99:1) and environment
+     (4.96:1) pass WCAG 4.5:1, but animal gold is only 2.94:1, so charts use
+     this 23%-darker shade of the same hue instead (4.69:1 on white). */
+  --color-animal-domain-strong: #9B6A21;
+
   /* ---- Text (proposed) ----
      Body copy in the wireframes (module descriptions, arcade blurbs) reads
      as a dark neutral, not the brand navy — using navy for paragraph text
@@ -29,6 +35,11 @@
                                             "Environmental Records" tabs on the Interactive
                                             Center dashboard) */
   --color-text-inverse: #FFFFFF;        /* text on navy/dark backgrounds */
+  --color-text-muted-inverse: #8D929D;  /* secondary text ON NAVY, e.g. inactive dashboard
+                                            tabs. --color-text-muted is only 3.0:1 on navy;
+                                            this lighter gray is 4.65:1 (proposed) */
+  --color-text-secondary: #4B5563;      /* chart axis labels / notes on white, 7.56:1 (proposed) */
+  --color-chart-grid: #E5E7EB;          /* decorative chart gridlines (proposed) */
 
   /* ---- Backgrounds (proposed, semantic aliases) ----
      Same two brand colors as above, renamed by role so section markup reads

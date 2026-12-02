@@ -941,7 +941,7 @@ a { color: inherit; }
   font-family: inherit;
   font-size: 1rem;
   font-style: italic;
-  color: var(--color-text-muted);
+  color: var(--color-text-muted-inverse); /* --color-text-muted fails 4.5:1 on navy */
   border-bottom: 1px solid transparent;
 }
 .dashboard__tab:hover { color: var(--color-text-inverse); }
@@ -950,9 +950,192 @@ a { color: inherit; }
   border-bottom-color: currentColor;
 }
 
+.dashboard__intro {
+  max-width: 60ch;
+  margin: -0.5rem 0 1.5rem;
+}
+
 .dashboard__panel[hidden] { display: none; }
 
-.dashboard__figure { min-height: clamp(240px, 40vw, 560px); }
+.dashboard__noscript { margin: 1.5rem 0 0; }
+
+/* ---------- Dashboard charts (.viz) ----------
+   Each panel is a white card on the navy dashboard. Charts live on white
+   because two of the three pillar colors (human, environment) only reach
+   4.5:1 contrast on white, not on navy. Drawn by js/dashboards.js. */
+
+.viz {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: 4px;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-top: 6px solid var(--viz-color);
+}
+.viz--human       { --viz-color: var(--color-human-domain); }
+.viz--animal      { --viz-color: var(--color-animal-domain-strong); }
+.viz--environment { --viz-color: var(--color-environment-domain); }
+
+.viz__title {
+  font-size: clamp(1.375rem, 2.5vw, 1.75rem);
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+
+.viz__caption {
+  max-width: 65ch;
+  margin: 0 0 1.25rem;
+}
+
+.viz__status { color: var(--color-text-secondary); font-style: italic; }
+.viz__status--error { color: var(--color-error); font-style: normal; }
+
+/* Headline numbers */
+.viz__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  margin: 0 0 1.25rem;
+}
+.viz__stat { display: flex; flex-direction: column-reverse; }
+.viz__stat-label { font-size: 0.875rem; color: var(--color-text-secondary); }
+.viz__stat-value {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--viz-color);
+}
+.viz__stat--muted .viz__stat-value { color: var(--color-primary); }
+
+/* Legend */
+.viz__legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding: 0;
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+}
+.viz__legend-item { display: flex; align-items: center; gap: 0.5rem; }
+.viz__swatch { display: inline-block; width: 1.5rem; height: 0.75rem; }
+.viz__swatch--human    { background: var(--color-human-domain); height: 3px; }
+.viz__swatch--previous { border-top: 3px dashed var(--color-text-muted); height: 0; }
+.viz__swatch--animal   { background: var(--color-animal-domain-strong); }
+.viz__swatch--birds    { background: var(--color-text-muted); }
+
+/* The chart itself */
+.viz__figure { width: 100%; margin-bottom: 1rem; }
+.viz__svg { display: block; max-width: 100%; overflow: visible; }
+
+.viz__axis text,
+.viz__axis-text {
+  font-family: var(--font-body);
+  font-size: 12px;
+  fill: var(--color-text-secondary);
+}
+.viz__grid     { stroke: var(--color-chart-grid); stroke-width: 1; }
+.viz__baseline { stroke: var(--color-text-secondary); stroke-width: 1; }
+.viz__tick     { stroke: var(--color-text-secondary); stroke-width: 1; }
+
+.viz__line { fill: none; stroke-width: 3; stroke-linejoin: round; }
+.viz__line--human    { stroke: var(--color-human-domain); }
+.viz__line--previous { stroke: var(--color-text-muted); stroke-dasharray: 6 4; stroke-width: 2; }
+
+.viz__end-label { font-family: var(--font-body); font-size: 12px; font-weight: 600; }
+.viz__end-label--human    { fill: var(--color-human-domain); }
+.viz__end-label--previous { fill: var(--color-text-muted); }
+
+.viz__bar--animal      { fill: var(--color-animal-domain-strong); }
+.viz__bar--birds       { fill: var(--color-text-muted); }
+.viz__bar--environment { fill: var(--color-environment-domain); }
+
+.viz__value {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--color-text);
+}
+
+/* Bars grow in once, on first draw — only if the user hasn't asked for
+   reduced motion (the global reduced-motion rule below also covers this). */
+@media (prefers-reduced-motion: no-preference) {
+  .viz__svg--enter .viz__bar {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: viz-grow 600ms ease-out both;
+  }
+}
+@keyframes viz-grow {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+/* "Show the numbers" tables */
+.viz__table-toggle { margin-bottom: 0.75rem; }
+.viz__table-toggle summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  width: fit-content;
+}
+.viz__table-wrap {
+  max-height: 20rem;
+  overflow: auto;
+  margin-top: 0.75rem;
+  border: 1px solid var(--color-border);
+}
+.viz__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.viz__table caption {
+  text-align: left;
+  font-weight: 600;
+  padding: 0.5rem 0.75rem;
+}
+.viz__table th,
+.viz__table td {
+  padding: 0.375rem 0.75rem;
+  text-align: right;
+  border-top: 1px solid var(--color-border);
+}
+.viz__table th[scope="row"],
+.viz__table th:first-child { text-align: left; font-weight: 400; }
+.viz__table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--color-surface);
+  font-weight: 600;
+}
+
+.viz__notes {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.viz__source {
+  margin: 1rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+.viz__source a { color: var(--color-accent-deep); } /* 6.2:1 on white */
+.viz__updated { display: block; margin-top: 0.25rem; }
+
+/* Phones: give the chart as much of the screen width as possible */
+@media (max-width: 480px) {
+  .dashboard { padding-inline: 0.75rem; }
+  .viz { padding: 1rem; }
+  .viz__stats { gap: 0.75rem 1.5rem; }
+}
 
 /* Straddles the bottom edge of the navy panel, as in the design */
 .dashboard__cta {
